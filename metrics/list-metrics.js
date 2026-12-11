@@ -32,7 +32,7 @@ async function main() {
     }
     // STEP 3 - get metrics from stream configurations
     const streamConfigs = await client.getStreamConfigs(defaultModel.modelId);
-    const metrics = streamConfigs.filter(c => c.streamSettings?.metricGroup);
+    const metrics = streamConfigs.filter(c => c.streamSettings?.calculationSettings);
     // STEP 4 - map elements to metrics. Each metric has link to source element so we can track which metrics belong to which elements
     const sourceMetricMap = new Map();
 
